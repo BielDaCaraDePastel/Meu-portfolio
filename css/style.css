@@ -1,3 +1,4 @@
+
 :root {
   --preto: #000;
   --background: #010101a0;
@@ -63,7 +64,12 @@ body {
 }
 
 /* Botões: brancos, vermelhos ao passar o mouse */
-.botoes { width: 100%; display: flex; flex-direction: column; gap: 1rem; }
+.botoes {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 
 .botao {
   display: block;
@@ -79,11 +85,24 @@ body {
   border-radius: 4px;
   transition: background 0.2s, border-color 0.2s;
 }
-.botao:hover,
-.botao:focus-visible { background: var(--vermelho); border-color: var(--vermelho); }
-.botao:focus-visible { outline: 2px solid var(--branco); outline-offset: 2px; }
 
-.redes { display: flex; gap: 1.5rem; justify-content: center; }
+.botao:hover,
+.botao:focus-visible {
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--branco);
+  outline-offset: 2px;
+}
+
+.redes {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
 .redes img {
   width: 22px;
   height: 22px;
@@ -91,7 +110,10 @@ body {
   filter: invert(1);
   transition: transform 0.2s;
 }
-.redes a:hover img { transform: scale(1.15); }
+
+.redes a:hover img {
+  transform: scale(1.15);
+}
 
 /* Rodapé */
 .rodape {
@@ -99,9 +121,12 @@ body {
   letter-spacing: 0.05em;
   color: var(--cinza);
 }
-.coracao { color: var(--vermelho); }
 
-/* Painel do "Sobre mim"*/
+.coracao {
+  color: var(--vermelho);
+}
+
+/* Painel do "Sobre mim" */
 .conteudo {
   width: 100%;
   padding: 1.5rem;
@@ -110,6 +135,7 @@ body {
   border: 1px solid var(--vinho);
   border-radius: 6px;
 }
+
 .conteudo h2,
 .projetos h2 {
   margin-bottom: 1rem;
@@ -117,16 +143,25 @@ body {
   font-size: 2rem;
   font-weight: 400;
 }
-.conteudo p { line-height: 1.7; color: #ddd; }
+
+.conteudo p {
+  line-height: 1.7;
+  color: #ddd;
+}
 
 /* Projetos */
-.projetos { width: 100%; text-align: left; }
+.projetos {
+  width: 100%;
+  text-align: left;
+}
 
+/* Cards: duas colunas no computador */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
+
 .card {
   padding: 1rem;
   background: #0a0a0a;
@@ -134,7 +169,12 @@ body {
   border-radius: 6px;
   transition: border-color 0.2s, transform 0.2s;
 }
-.card:hover { border-color: var(--vermelho); transform: translateY(-3px); }
+
+.card:hover {
+  border-color: var(--vermelho);
+  transform: translateY(-3px);
+}
+
 .card img {
   display: block;
   width: 100%;
@@ -146,6 +186,17 @@ body {
 
 /* Telas pequenas */
 @media (max-width: 480px) {
-  .perfil__nome { font-size: 2.1rem; }
-  .perfil__foto { width: 100px; height: 100px; }
+  .perfil__nome {
+    font-size: 2.1rem;
+  }
+
+  .perfil__foto {
+    width: 100px;
+    height: 100px;
+  }
+
+  /* Uma coluna no celular */
+  .cards {
+    grid-template-columns: 1fr;
+  }
 }
